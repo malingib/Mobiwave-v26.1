@@ -45,25 +45,25 @@ export function BulkWhatsApp() {
           {
             title: 'Basic',
             price: 'KES 3,000',
-            unit: '/ month',
+            unit: '/ month + VAT',
             features: ['1 user', 'Official WhatsApp Business API', 'Shared inbox, contacts and templates', 'Campaign tools (starter access)', 'Developer API included', 'Optional setup: KES 5,000']
           },
           {
             title: 'Professional',
             price: 'KES 5,000',
-            unit: '/ month',
+            unit: '/ month + VAT',
             features: ['2 users', 'Everything in Basic', 'Campaign management', 'Developer API included', 'Customer webhooks', 'Optional setup: KES 5,000']
           },
           {
             title: 'Business',
             price: 'KES 8,000',
-            unit: '/ month',
+            unit: '/ month + VAT',
             features: ['5 users', 'Everything in Professional', 'AI assistant', 'Automations', 'Advanced analytics', 'Optional setup: KES 5,000']
           },
           {
             title: 'Enterprise',
             price: 'KES 20,000',
-            unit: '/ month',
+            unit: '/ month + VAT',
             features: ['Unlimited users', 'Everything in Business', 'Advanced AI and automations', 'Custom integrations', 'Priority support', 'Mandatory setup: KES 30,000']
           }
         ]}
