@@ -10,7 +10,7 @@ const features = [
   ['Official WhatsApp Business API', 'official'], ['Contacts', 'contacts'], ['Campaigns', 'campaigns'],
   ['Messages per month', 'messages'], ['Users', 'users'], ['Developer API (all plans)', 'api'],
   ['AI assistant', 'ai'], ['Webhooks', 'webhooks'], ['Chatbot automation', 'chatbot'],
-  ['Optional one-time setup', 'setup'], ['Monthly subscription', 'monthly'],
+  ['One-time setup', 'setup'], ['Monthly subscription', 'monthly'],
 ] as const;
 const messageRates = [
   ['Marketing', '$0.0225', 'KES 2.91'],
