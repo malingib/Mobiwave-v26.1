@@ -1,16 +1,16 @@
 import { Check, X } from 'lucide-react';
 
 const plans = [
-  { name: 'Starter', contacts: 'Unlimited', campaigns: 'Unlimited', messages: 'Unlimited', users: '2', ai: false, webhooks: false, chatbot: false, setup: 'Optional — KES 2,000', monthly: 'KES 2,000' },
-  { name: 'Basic', contacts: 'Unlimited', campaigns: 'Unlimited', messages: 'Unlimited', users: '4', ai: false, webhooks: true, chatbot: false, setup: 'Optional — KES 4,000', monthly: 'KES 4,000' },
-  { name: 'Pro', contacts: 'Unlimited', campaigns: 'Unlimited', messages: 'Unlimited', users: '10', ai: true, webhooks: true, chatbot: true, setup: 'Optional — KES 8,000', monthly: 'KES 8,000' },
-  { name: 'Enterprise', contacts: 'Unlimited', campaigns: 'Unlimited', messages: 'Unlimited', users: 'Unlimited', ai: true, webhooks: true, chatbot: true, setup: 'Optional — KES 30,000', monthly: 'KES 20,000' },
+  { name: 'Basic', contacts: 'Included', campaigns: 'Starter access', messages: '5,000', users: '1', ai: false, webhooks: false, chatbot: false, setup: 'Optional — KES 5,000', monthly: 'KES 3,000' },
+  { name: 'Professional', contacts: 'Included', campaigns: 'Included', messages: '20,000', users: '2', ai: false, webhooks: true, chatbot: false, setup: 'Optional — KES 5,000', monthly: 'KES 5,000' },
+  { name: 'Business', contacts: 'Included', campaigns: 'Included', messages: '100,000', users: '5', ai: true, webhooks: true, chatbot: true, setup: 'Optional — KES 5,000', monthly: 'KES 8,000' },
+  { name: 'Enterprise', contacts: 'Included', campaigns: 'Included', messages: 'Unlimited', users: 'Unlimited', ai: true, webhooks: true, chatbot: true, setup: 'Mandatory — KES 30,000', monthly: 'KES 20,000' },
 ];
 const features = [
   ['Official WhatsApp Business API', 'official'], ['Contacts', 'contacts'], ['Campaigns', 'campaigns'],
-  ['Messages per month', 'messages'], ['Users', 'users'], ['API access', 'api'],
+  ['Messages per month', 'messages'], ['Users', 'users'], ['Developer API (all plans)', 'api'],
   ['AI assistant', 'ai'], ['Webhooks', 'webhooks'], ['Chatbot automation', 'chatbot'],
-  ['Optional one-time setup', 'setup'], ['Monthly subscription', 'monthly'],
+  ['One-time setup', 'setup'], ['Monthly subscription', 'monthly'],
 ] as const;
 const messageRates = [
   ['Marketing', '$0.0225', 'KES 2.91'],
@@ -47,7 +47,7 @@ export function WhatsAppRateCard() {
             </tr>)}</tbody>
           </table>
         </div>
-        <p className="mt-3 text-sm text-[#5b6b78]">Setup is optional on every plan. Contacts, campaigns and platform messaging have no fixed plan caps. Meta’s own WhatsApp message charges are billed separately; fair-use and platform safeguards still apply.</p>
+        <p className="mt-3 text-sm text-[#5b6b78]">Setup is optional for Basic, Professional and Business, and mandatory for Enterprise. Contacts have no fixed plan cap; campaign and platform-message allowances follow the selected plan. Meta’s own WhatsApp message charges are billed separately; fair-use and platform safeguards still apply.</p>
       </div>
       <div>
         <h3 className="mb-4 text-2xl font-bold text-[#0a1a25]">2. WhatsApp message rates — Kenya</h3>
@@ -71,7 +71,7 @@ export function WhatsAppRateCard() {
       </div>
       <div className="rounded-xl border border-slate-200 p-5 sm:p-6">
         <h3 className="font-bold text-[#0a1a25]">4. Optional custom chatbot development</h3>
-        <p className="mt-2 text-sm leading-6 text-[#5b6b78]">Custom chatbot development is KES 50,000, scoped separately from the subscription. Pro and Enterprise include chatbot automation capabilities; Flow Builder is not included in any plan.</p>
+        <p className="mt-2 text-sm leading-6 text-[#5b6b78]">AI assistant and automations are included with Business and Enterprise. Developer API access is included in every plan. Any bespoke chatbot build or custom workflow development is scoped and quoted separately.</p>
       </div>
       <div className="rounded-xl border border-slate-200 p-5 sm:p-6">
         <p className="font-bold text-[#0a1a25]">MOBIWAVE INNOVATIONS LTD</p>

@@ -10,10 +10,11 @@ export function BulkWhatsApp() {
         icon={MessageCircle}
         features={[
           'Official WhatsApp Business API access',
-          'Campaigns, templates and rich-media messages',
-          'Two-way customer conversations and delivery reporting',
-          'API access and webhooks on supported plans',
-          'AI assistant and chatbot automation on Pro and Enterprise',
+          'Shared inbox, contact and template management',
+          'Campaign tools with plan-based access',
+          'Developer API included in every plan',
+          'Customer webhooks from Professional upwards',
+          'AI assistant and automations from Business upwards',
           'Local onboarding and support'
         ]}
         benefits={[
@@ -42,28 +43,28 @@ export function BulkWhatsApp() {
         ]}
         pricing={[
           {
-            title: 'Starter',
-            price: 'KES 2,000',
-            unit: '/ month',
-            features: ['2 users', 'Official WhatsApp Business API', 'Standard inbox and delivery reporting', 'Optional setup: KES 2,000']
-          },
-          {
             title: 'Basic',
-            price: 'KES 4,000',
-            unit: '/ month',
-            features: ['4 users', 'Official WhatsApp Business API', 'API access and webhooks', 'Optional setup: KES 4,000']
+            price: 'KES 3,000',
+            unit: '/ month + VAT',
+            features: ['1 user', 'Official WhatsApp Business API', 'Shared inbox, contacts and templates', 'Campaign tools (starter access)', 'Developer API included', 'Optional setup: KES 5,000']
           },
           {
-            title: 'Pro',
+            title: 'Professional',
+            price: 'KES 5,000',
+            unit: '/ month + VAT',
+            features: ['2 users', 'Everything in Basic', 'Campaign management', 'Developer API included', 'Customer webhooks', 'Optional setup: KES 5,000']
+          },
+          {
+            title: 'Business',
             price: 'KES 8,000',
-            unit: '/ month',
-            features: ['10 users', 'API access and webhooks', 'AI assistant and chatbot automation', 'Optional setup: KES 8,000']
+            unit: '/ month + VAT',
+            features: ['5 users', 'Everything in Professional', 'AI assistant', 'Automations', 'Advanced analytics', 'Optional setup: KES 5,000']
           },
           {
             title: 'Enterprise',
             price: 'KES 20,000',
-            unit: '/ month',
-            features: ['Unlimited users', 'API access and integrations', 'AI assistant and chatbot automation', 'Optional setup: KES 30,000', 'Dedicated support arrangements']
+            unit: '/ month + VAT',
+            features: ['Unlimited users', 'Everything in Business', 'Advanced AI and automations', 'Custom integrations', 'Priority support', 'Mandatory setup: KES 30,000']
           }
         ]}
         faqs={[
@@ -77,11 +78,11 @@ export function BulkWhatsApp() {
           },
           {
             question: 'Is setup compulsory?',
-            answer: 'No. Setup is optional. If requested, the one-time fee is KES 2,000 for Starter, KES 4,000 for Basic, KES 8,000 for Pro and KES 30,000 for Enterprise.'
+            answer: 'Setup is optional for Basic, Professional and Business at KES 5,000. Enterprise has a mandatory one-time setup fee of KES 30,000.'
           },
           {
             question: 'Which plans include automation?',
-            answer: 'AI assistant and chatbot automation are included with Pro and Enterprise. Flow Builder is not included in any plan. Custom chatbot development can be scoped separately at KES 50,000.'
+            answer: 'AI assistant and automation capabilities start with Business and are included in Enterprise. Basic and Professional do not include AI or automation. Custom chatbot development can be scoped separately.'
           },
           {
             question: 'What is required for outbound messages?',
