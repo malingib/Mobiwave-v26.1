@@ -212,6 +212,8 @@ const whatsappCoreFeatures = [
   'Campaigns',
   'Developer API',
   'Customer webhooks',
+  'AI assistant',
+  'Advanced automations',
 ];
 
 const whatsappPlans = [
@@ -243,7 +245,7 @@ const whatsappPlans = [
     teamSize: '10 users',
     setup: 'Optional setup fee: KES 500',
     popular: true,
-    features: [...whatsappCoreFeatures, 'AI assistant', 'Advanced automations'],
+    features: whatsappCoreFeatures,
     highlights: ['AI assistant included'],
   },
   {
@@ -253,7 +255,7 @@ const whatsappPlans = [
     platformMessages: 'Unlimited',
     teamSize: 'No fixed team size cap',
     popular: false,
-    features: [...whatsappCoreFeatures, 'AI assistant', 'Advanced automations', 'Dedicated support'],
+    features: [...whatsappCoreFeatures, 'Dedicated support'],
     highlights: ['Advanced automations', 'Dedicated support'],
   },
 ];
