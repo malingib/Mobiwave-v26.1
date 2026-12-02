@@ -204,11 +204,60 @@ const otherServices = [
   }
 ];
 
+const whatsappCoreFeatures = [
+  'Official WhatsApp Business API',
+  'Shared inbox',
+  'Contact management',
+  'Template management',
+  'Campaigns',
+  'Developer API',
+  'Customer webhooks',
+  'AI assistant',
+  'Advanced automations',
+];
+
 const whatsappPlans = [
-  { name: 'Starter', price: 'KES 2,000', setup: 'Optional setup: KES 2,000', features: ['2 users', 'Official WhatsApp Business API', 'Standard inbox and delivery reporting'] },
-  { name: 'Basic', price: 'KES 4,000', setup: 'Optional setup: KES 4,000', features: ['4 users', 'Official WhatsApp Business API', 'API access and webhooks'] },
-  { name: 'Pro', price: 'KES 8,000', setup: 'Optional setup: KES 8,000', features: ['10 users', 'API access and webhooks', 'AI assistant and chatbot automation'] },
-  { name: 'Enterprise', price: 'KES 20,000', setup: 'Optional setup: KES 30,000', features: ['Unlimited users', 'API access and integrations', 'AI assistant and chatbot automation', 'Dedicated support arrangements'] }
+  {
+    name: 'Basic',
+    description: 'Perfect for individuals and small teams getting started.',
+    price: 'KES 3,000',
+    platformMessages: '5,000',
+    teamSize: '2 users',
+    popular: false,
+    features: whatsappCoreFeatures,
+    highlights: [],
+  },
+  {
+    name: 'Professional',
+    description: 'Ideal for growing businesses with moderate messaging needs.',
+    price: 'KES 5,000',
+    platformMessages: '20,000',
+    teamSize: '4 users',
+    popular: false,
+    features: whatsappCoreFeatures,
+    highlights: [],
+  },
+  {
+    name: 'Business',
+    description: 'For established businesses with high-volume messaging requirements.',
+    price: 'KES 8,000',
+    platformMessages: '100,000',
+    teamSize: '10 users',
+    setup: 'Optional setup fee: KES 500',
+    popular: true,
+    features: whatsappCoreFeatures,
+    highlights: ['AI assistant included'],
+  },
+  {
+    name: 'Enterprise',
+    description: 'Custom solution for large organizations with specific needs.',
+    price: 'KES 20,000',
+    platformMessages: 'Unlimited',
+    teamSize: 'No fixed team size cap',
+    popular: false,
+    features: [...whatsappCoreFeatures, 'Dedicated support'],
+    highlights: ['Advanced automations', 'Dedicated support'],
+  },
 ];
 
 export function Pricing() {
@@ -448,35 +497,74 @@ export function Pricing() {
               <span className="h-px w-8 bg-[#5955d1]" />
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Bulk WhatsApp Plans</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">Official WhatsApp Business API subscriptions. Meta message charges are billed separately.</p>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              Official WhatsApp Business API plans for teams of every size. Platform subscription fees exclude VAT; Meta message charges are separate.
+            </p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
             {whatsappPlans.map((plan) => (
-              <div key={plan.name} className="pricing-card border-b border-gray-200 p-6">
-                <h3 className="text-xl font-bold text-gray-900 mb-2">{plan.name}</h3>
-                <div className="flex items-baseline gap-1 mb-4">
-                  <span className="text-2xl font-bold text-[#5955d1]">{plan.price}</span>
-                  <span className="text-sm text-gray-500">/ month</span>
+              <div
+                key={plan.name}
+                className={`pricing-card relative flex h-full flex-col border rounded-xl bg-white p-6 ${plan.popular ? 'border-[#1d8c89] shadow-md' : 'border-gray-200'}`}
+              >
+                {plan.popular && (
+                  <div className="absolute -top-3 left-6 rounded-full bg-[#1d8c89] px-3 py-1 text-xs font-semibold text-white">
+                    MOST POPULAR
+                  </div>
+                )}
+                <div className="mb-5">
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">{plan.name}</h3>
+                  <p className="min-h-10 text-sm text-gray-600">{plan.description}</p>
+                  <div className="mt-4 flex flex-wrap items-baseline gap-1">
+                    <span className="text-3xl font-bold text-[#5955d1]">{plan.price}</span>
+                    <span className="text-sm text-gray-500">+ VAT / month</span>
+                  </div>
+                  {plan.setup && <p className="mt-2 text-xs font-medium text-gray-600">{plan.setup}</p>}
                 </div>
-                <ul className="space-y-2 mb-4">
+
+                <div className="mb-5 space-y-2 rounded-lg bg-gray-50 p-3">
+                  <div className="flex items-center justify-between gap-3 text-sm">
+                    <span className="text-gray-600">Platform messages</span>
+                    <span className="font-semibold text-gray-900">{plan.platformMessages === 'Unlimited' ? 'Unlimited' : `${plan.platformMessages} / month`}</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 text-sm">
+                    <span className="text-gray-600">Team size</span>
+                    <span className="font-semibold text-gray-900">{plan.teamSize}</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 text-sm">
+                    <span className="text-gray-600">Free Meta messages</span>
+                    <span className="font-semibold text-gray-900">1,000 / phone / month</span>
+                  </div>
+                </div>
+
+                <h4 className="mb-3 text-sm font-semibold text-gray-900">Product capabilities</h4>
+                <ul className="mb-6 flex-1 space-y-2">
                   {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-2 text-sm text-gray-600">
-                      <Check className="w-4 h-4 text-[#1d8c89] flex-shrink-0" />
-                      {feature}
+                    <li key={feature} className="flex items-start gap-2 text-sm text-gray-600">
+                      <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#1d8c89]" />
+                      <span>{feature}</span>
                     </li>
                   ))}
-                  <li className="flex items-center gap-2 text-sm text-gray-600">
-                    <Check className="w-4 h-4 text-[#1d8c89] flex-shrink-0" />
-                    {plan.setup}
-                  </li>
                 </ul>
-                <a href="https://wap.mobiwave.co.ke" target="_blank" rel="noopener noreferrer" className="flex w-full items-center justify-center gap-2 rounded-md bg-[#5955d1] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#4a46c4]">
-                  Choose plan <ArrowRight className="h-4 w-4" />
+
+                <p className="mb-4 text-xs leading-relaxed text-gray-500">
+                  Optional onboarding and integration assistance is available on request and billed separately only after you approve the quote.
+                </p>
+                <a
+                  href="https://wap.mobiwave.co.ke/pricing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`mt-auto flex w-full items-center justify-center gap-2 rounded-md px-4 py-3 text-sm font-semibold transition-colors ${plan.popular ? 'bg-[#1d8c89] text-white hover:bg-[#177572]' : 'bg-[#5955d1] text-white hover:bg-[#4a46c4]'}`}
+                >
+                  Ask about {plan.name} <ArrowRight className="h-4 w-4" />
                 </a>
               </div>
             ))}
           </div>
-          <p className="text-sm text-gray-500 text-center mt-6">Meta WhatsApp message charges are billed separately.</p>
+          <p className="mt-6 text-center text-sm text-gray-500">
+            Each phone number receives 1,000 free Meta messages per month. Additional Meta charges are billed separately according to Meta's rates.
+          </p>
         </div>
       </section>
 
